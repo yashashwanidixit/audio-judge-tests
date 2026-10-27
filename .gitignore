@@ -1,0 +1,16 @@
+.venv*/
+.cache/
+__pycache__/
+*.pyc
+.env
+models/*/
+models/*.json
+vendor/
+runtime/
+results/**/runs/
+results/**/*.wav
+results/**/*.jsonl
+results/**/*.csv
+results/**/status.json
+*.tar.gz
+*.zip

@@ -1,0 +1,50 @@
+{
+  "resolved_on": "2026-10-28",
+  "sq_llm": {
+    "repo": "Hui519/speechllm-as-judge-qwen25omni",
+    "revision": "622e6db3b85e2ec460bd1fef98b3b0df03fe8397",
+    "directory": "sq_llm",
+    "patterns": ["*.json", "*.jinja", "*.txt", "*.safetensors", "spk_dict.pt"]
+  },
+  "salmonn_sqa": {
+    "repo": "tsinghua-ee/Speech_Quality_Assessment",
+    "revision": "729684e97d773c6f738c80c9392fb94754146abe",
+    "directory": "salmonn_sqa",
+    "patterns": ["finetuned_SALMONN_7B.pth"]
+  },
+  "vicuna": {
+    "repo": "lmsys/vicuna-7b-v1.5",
+    "revision": "3321f76e3f527bd14065daf69dad9344000a201d",
+    "directory": "vicuna",
+    "patterns": ["*.json", "*.model", "*.bin", "*.md", "LICENSE*"]
+  },
+  "whisper": {
+    "repo": "openai/whisper-large-v2",
+    "revision": "ae4642769ce2ad8fc292556ccea8e901f1530655",
+    "directory": "whisper",
+    "patterns": ["*.json", "*.txt", "*.safetensors"]
+  },
+  "bert": {
+    "repo": "google-bert/bert-base-uncased",
+    "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+    "directory": "bert",
+    "patterns": ["config.json"]
+  },
+  "salmonn_code": {
+    "repo": "https://github.com/bytedance/SALMONN.git",
+    "revision": "a58bba799a2eec05df09df102553f5c623808c12"
+  },
+  "beats_mirror": {
+    "repo": "camenduru/beats",
+    "revision": "6e898b79eed92c81c4bb43a21f52fc39f4f849f0",
+    "filename": "BEATs_iter3_plus_AS2M_finetuned_on_AS2M_cpt2.pt",
+    "sha256": "e5815275a04b6885e7b8af63d120b29bffae2cd2225cf4915e1ec6d819d3022c",
+    "note": "Community mirror fallback; official SALMONN Azure link returned HTTP 403 on 2026-10-28. Identical LFS hash is published by WeiChihChen's mirror. Not independently compared with inaccessible official bytes."
+  },
+  "beats_source_card": {
+    "repo": "tsinghua-ee/SALMONN-7B",
+    "revision": "ed583f2c565c1110b3bf5772ed42d6744f3cc443",
+    "filename": "README.md",
+    "expected_filename": "BEATs_iter3_plus_AS2M_finetuned_on_AS2M_cpt2.pt"
+  }
+}

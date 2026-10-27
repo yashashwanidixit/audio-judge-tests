@@ -1,0 +1,16 @@
+# Legacy SALMONN implementation needs its own environment.
+transformers==4.28.0
+peft==0.3.0
+accelerate==0.20.3
+huggingface-hub==0.25.2
+tokenizers==0.13.3
+numpy==1.26.4
+scipy==1.13.1
+soundfile==0.13.1
+librosa==0.10.2.post1
+numba==0.61.2
+llvmlite==0.44.0
+sentencepiece==0.1.99
+safetensors==0.4.5
+omegaconf==2.3.0
+jsonschema==4.23.0
