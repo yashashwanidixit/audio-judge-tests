@@ -33,7 +33,15 @@ ACCEPT: intelligibility 3–4, intact words, no intelligible second person and n
 unresolved material uncertainty. Audible background noise alone is not rejection.
 A clear rejection takes precedence; otherwise uncertainty takes precedence over accept.
 
-Return ONLY one JSON object, no markdown. Use the exact clip_id supplied below.
+Output format (strict):
+- Your entire reply must be one JSON object that starts with { and ends with }.
+- Do not write <think>, <answer>, markdown, or any sentence before or after it.
+- Use the exact clip_id supplied below, and spell every key exactly as listed.
+Skeleton (shape only; replace each <...> with a value and keep every key):
+{"clip_id": "<clip_id>", "decision": "<accept|reject|review>", "audio_access": <true|false>, "intelligibility": <0-4 or null>, "second_speech": "<absent|indistinct_background|intelligible_words|uncertain>", "noise_masking": <0-4 or null>, "music_masking": <0-4 or null>, "distortion": <0-4 or null>, "boundary_damage": <0-4 or null>, "language": "<hindi|hindi_english|other|uncertain>", "critical_uncertainty": <true|false>, "reason": "<short observed evidence>", "issues": []}
+Each entry in issues must have exactly: category, start_s, end_s, evidence, heard_words.
+
+Return ONLY that JSON object. Use the exact clip_id supplied below.
 Fields: clip_id (string), decision (accept/reject/review), audio_access (boolean),
 intelligibility (integer 0–4 or null), second_speech (category above), noise_masking,
 music_masking, distortion, boundary_damage (each integer 0–4 or null), language

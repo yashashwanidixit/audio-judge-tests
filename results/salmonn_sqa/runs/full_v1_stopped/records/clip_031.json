@@ -1,0 +1,42 @@
+{
+  "clip_id": "clip_031",
+  "file": "audio/clip_031.wav",
+  "split": "heldout",
+  "duration_s": 58.05,
+  "sha256": "089ec08195a5a85c8cf57f6adf7a9a064b8e1b1bd2ef59025759e9019aa217c5",
+  "model": "salmonn_sqa",
+  "windows": [
+    {
+      "start_s": 0.0,
+      "end_s": 20.0,
+      "raw_file": "results/salmonn_sqa/runs/full/raw/clip_031_00.txt",
+      "decision": "review",
+      "parse_error": "JSONDecodeError: Invalid \\escape: line 2 column 6 (char 7)"
+    },
+    {
+      "start_s": 18.0,
+      "end_s": 38.0,
+      "raw_file": "results/salmonn_sqa/runs/full/raw/clip_031_01.txt",
+      "decision": "review",
+      "parse_error": "JSONDecodeError: Invalid \\escape: line 2 column 6 (char 7)"
+    },
+    {
+      "start_s": 36.0,
+      "end_s": 56.0,
+      "raw_file": "results/salmonn_sqa/runs/full/raw/clip_031_02.txt",
+      "decision": "review",
+      "parse_error": "JSONDecodeError: Invalid \\escape: line 2 column 6 (char 7)"
+    },
+    {
+      "start_s": 38.05,
+      "end_s": 58.05,
+      "raw_file": "results/salmonn_sqa/runs/full/raw/clip_031_03.txt",
+      "decision": "review",
+      "parse_error": "JSONDecodeError: Invalid \\escape: line 2 column 6 (char 7)"
+    }
+  ],
+  "decision": "review",
+  "assessed_full_audio": true,
+  "elapsed_s": 16.985649347305298,
+  "peak_gpu_memory_gib": 15.525872707366943
+}

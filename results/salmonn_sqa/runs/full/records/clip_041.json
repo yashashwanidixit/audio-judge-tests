@@ -1,0 +1,80 @@
+{
+  "clip_id": "clip_041",
+  "file": "audio/clip_041.wav",
+  "split": "heldout",
+  "duration_s": 50.23,
+  "sha256": "03f87be2c4545cad9bb77f9d63a874fa76d45e9280e8567d66ea2c97e89ff729",
+  "model": "salmonn_sqa",
+  "windows": [
+    {
+      "start_s": 0.0,
+      "end_s": 20.0,
+      "raw_file": "results/salmonn_sqa/runs/full/raw/clip_041_00.txt",
+      "decision": "accept",
+      "model_judgment": {
+        "clip_id": "clip_041",
+        "decision": "accept",
+        "audio_access": true,
+        "intelligibility": 4,
+        "second_speech": "absent",
+        "noise_masking": 0,
+        "music_masking": 0,
+        "distortion": 0,
+        "boundary_damage": 0,
+        "language": "hindi",
+        "critical_uncertainty": false,
+        "reason": "short observed evidence",
+        "issues": []
+      },
+      "validation_warning": null
+    },
+    {
+      "start_s": 18.0,
+      "end_s": 38.0,
+      "raw_file": "results/salmonn_sqa/runs/full/raw/clip_041_01.txt",
+      "decision": "accept",
+      "model_judgment": {
+        "clip_id": "clip_041",
+        "decision": "accept",
+        "audio_access": true,
+        "intelligibility": 4,
+        "second_speech": "absent",
+        "noise_masking": 0,
+        "music_masking": 0,
+        "distortion": 0,
+        "boundary_damage": 0,
+        "language": "hindi",
+        "critical_uncertainty": false,
+        "reason": "short observed evidence",
+        "issues": []
+      },
+      "validation_warning": null
+    },
+    {
+      "start_s": 30.23,
+      "end_s": 50.23,
+      "raw_file": "results/salmonn_sqa/runs/full/raw/clip_041_02.txt",
+      "decision": "accept",
+      "model_judgment": {
+        "clip_id": "clip_041",
+        "decision": "accept",
+        "audio_access": true,
+        "intelligibility": 4,
+        "second_speech": "indistinct_background",
+        "noise_masking": 0,
+        "music_masking": 0,
+        "distortion": 0,
+        "boundary_damage": 0,
+        "language": "hindi",
+        "critical_uncertainty": false,
+        "reason": "short observed evidence",
+        "issues": []
+      },
+      "validation_warning": null
+    }
+  ],
+  "decision": "accept",
+  "assessed_full_audio": true,
+  "elapsed_s": 11.486629247665405,
+  "peak_gpu_memory_gib": 15.525827407836914
+}

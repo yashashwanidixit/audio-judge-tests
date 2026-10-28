@@ -1,0 +1,17 @@
+```json
+{
+  "clip_id": "clip_00c",
+  "decision": "reject",
+  "audio_access": false,
+  "int intelligibility": 0,
+  "second_speech": "absent",
+  "noise_masking": 0,
+  "music_masking": 0,
+  "distortion": 0,
+  "boundary_damage": 0,
+  "language": "hindi",
+  "critical_uncertainty": true,
+  "reason": "No usable speech",
+  "issues": []
+}
+```

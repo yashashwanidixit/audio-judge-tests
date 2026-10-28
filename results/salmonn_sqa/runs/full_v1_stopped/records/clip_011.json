@@ -1,0 +1,36 @@
+{
+  "clip_id": "clip_011",
+  "file": "audio/clip_011.wav",
+  "split": "heldout",
+  "duration_s": 5.042,
+  "sha256": "8bf01fe1d0aa26b11ead2c32f7650a50cafc5bf6b770d8cf28c040851ffb25c5",
+  "model": "salmonn_sqa",
+  "windows": [
+    {
+      "start_s": 0.0,
+      "end_s": 5.042,
+      "raw_file": "results/salmonn_sqa/runs/full/raw/clip_011_00.txt",
+      "decision": "review",
+      "model_judgment": {
+        "clip_id": "clip_011",
+        "decision": "accept",
+        "audio_access": true,
+        "intelligibility": 4,
+        "second_speech": "absent",
+        "noise_masking": 0,
+        "music_masking": 0,
+        "distortion": 0,
+        "boundary_damage": 0,
+        "language": "hindi",
+        "critical_uncertainty": true,
+        "reason": "short observed evidence",
+        "issues": []
+      },
+      "validation_warning": "inconsistent_acceptance"
+    }
+  ],
+  "decision": "review",
+  "assessed_full_audio": true,
+  "elapsed_s": 3.6596145629882812,
+  "peak_gpu_memory_gib": 15.525865077972412
+}

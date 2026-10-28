@@ -1,0 +1,1 @@
+{"clip_id": "clip_031", "decision": " accept", "audio_access": true, "intelligibility": 4, "second_speech": "indistinct_background", "noise_masking": 0, "music_masking": 0, "distortion": 0, "boundary_damage": 0, "language": "hindi", "critical_uncertainty": false, "reason": "short observed evidence", "issues": []}

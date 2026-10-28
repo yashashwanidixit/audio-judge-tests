@@ -1,0 +1,80 @@
+{
+  "clip_id": "clip_047",
+  "file": "audio/clip_047.wav",
+  "split": "heldout",
+  "duration_s": 51.44,
+  "sha256": "15284f4a857611cb2fda523c92aca31c6e3ca07a1866b4a62b4630eeea5419ff",
+  "model": "salmonn_sqa",
+  "windows": [
+    {
+      "start_s": 0.0,
+      "end_s": 20.0,
+      "raw_file": "results/salmonn_sqa/runs/full/raw/clip_047_00.txt",
+      "decision": "accept",
+      "model_judgment": {
+        "clip_id": "clip_047",
+        "decision": "accept",
+        "audio_access": true,
+        "intelligibility": 4,
+        "second_speech": "indistinct_background",
+        "noise_masking": 0,
+        "music_masking": 0,
+        "distortion": 0,
+        "boundary_damage": 0,
+        "language": "hindi",
+        "critical_uncertainty": false,
+        "reason": "short observed evidence",
+        "issues": []
+      },
+      "validation_warning": null
+    },
+    {
+      "start_s": 18.0,
+      "end_s": 38.0,
+      "raw_file": "results/salmonn_sqa/runs/full/raw/clip_047_01.txt",
+      "decision": "accept",
+      "model_judgment": {
+        "clip_id": "clip_047",
+        "decision": "accept",
+        "audio_access": true,
+        "intelligibility": 4,
+        "second_speech": "indistinct_background",
+        "noise_masking": 0,
+        "music_masking": 0,
+        "distortion": 0,
+        "boundary_damage": 0,
+        "language": "hindi",
+        "critical_uncertainty": false,
+        "reason": "short observed evidence",
+        "issues": []
+      },
+      "validation_warning": null
+    },
+    {
+      "start_s": 31.44,
+      "end_s": 51.44,
+      "raw_file": "results/salmonn_sqa/runs/full/raw/clip_047_02.txt",
+      "decision": "accept",
+      "model_judgment": {
+        "clip_id": "clip_047",
+        "decision": "accept",
+        "audio_access": true,
+        "intelligibility": 4,
+        "second_speech": "indistinct_background",
+        "noise_masking": 0,
+        "music_masking": 0,
+        "distortion": 0,
+        "boundary_damage": 0,
+        "language": "hindi",
+        "critical_uncertainty": false,
+        "reason": "short observed evidence",
+        "issues": []
+      },
+      "validation_warning": null
+    }
+  ],
+  "decision": "accept",
+  "assessed_full_audio": true,
+  "elapsed_s": 11.137336730957031,
+  "peak_gpu_memory_gib": 15.525827407836914
+}

@@ -16,12 +16,14 @@ def load_sq_llm():
         enable_audio_output=False, local_files_only=True)
     model.eval()
 
-    def infer(path, prompt, max_tokens):
+    def infer(path, prompt, max_tokens, prefix=''):
         audio, sr = sf.read(path, dtype='float32')
         if sr != 16000:
             raise ValueError('SQ-LLM input must be 16 kHz')
         messages = [{'role': 'user', 'content': [{'type': 'audio', 'audio': str(path)}, {'type': 'text', 'text': prompt}]}]
+        # The prefix is fixed schema text (opening JSON keys with the known clip id); the model writes the rest.
         template = processor.apply_chat_template(messages, add_generation_prompt=True, tokenize=False)
+        template = (template[0] if isinstance(template, list) else template) + prefix
         encoded = processor(text=template, audio=[audio], sampling_rate=16000, return_tensors='pt', padding=True)
         # Preserve integer token ids/masks; cast floating audio features only.
         encoded = {key: value.to(device='cuda:0', dtype=model.dtype if value.is_floating_point() else value.dtype)
@@ -31,7 +33,7 @@ def load_sq_llm():
         if isinstance(output, tuple):
             output = output[0]
         text = processor.batch_decode(output[:, encoded['input_ids'].shape[1]:], skip_special_tokens=True)[0]
-        return text
+        return prefix + text
 
     return infer
 
@@ -88,14 +90,16 @@ def load_salmonn():
     model = model.half().to('cuda:0').eval()
     processor = WhisperFeatureExtractor.from_pretrained(cfg.whisper_path, local_files_only=True)
 
-    def infer(path, prompt, max_tokens):
+    def infer(path, prompt, max_tokens, prefix=''):
         if len(model.llama_tokenizer.encode(prompt)) > 2000:
             raise ValueError('Prompt too long for the legacy SALMONN context budget; no silent truncation')
         sample = prepare_one_sample(str(path), processor)
-        wrapped = [cfg.prompt_template.format('<Speech><SpeechHere></Speech> ' + prompt)]
+        # The prefix is fixed schema text; the model continues it.
+        wrapped = [cfg.prompt_template.format('<Speech><SpeechHere></Speech> ' + prompt) + prefix]
         generation = dict(max_new_tokens=max_tokens, num_beams=1, do_sample=False,
                           min_length=1, repetition_penalty=1., length_penalty=1.)
         with torch.inference_mode(), torch.autocast('cuda', dtype=torch.float16):
-            return model.generate(sample, generation, prompts=wrapped)[0]
+            continuation = model.generate(sample, generation, prompts=wrapped)[0]
+        return prefix + continuation.removeprefix('<s>').removesuffix('</s>')
 
     return infer

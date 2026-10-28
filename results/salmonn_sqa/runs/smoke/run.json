@@ -1,0 +1,17 @@
+{
+  "config": {
+    "model": "salmonn_sqa",
+    "prompt_sha256": "bafaea41ab2d00907b4ce7ab37e196a9703eb3e38cd666a98f8a378bca552fde",
+    "model_lock_sha256": "e5274353cf499f978e328168bebcc2c734ee480062f3870427c072f8b1814604",
+    "input_sha256": "12a8efa5bf0639b2f29fedfb4b09931b7dbcb620f988d023167229d053d8bff5",
+    "requested_ids": [
+      "clip_001"
+    ],
+    "window_s": 20,
+    "overlap_s": 2,
+    "max_new_tokens": 1024,
+    "routing_policy": "strict-rubric-v1",
+    "seed": 20261028
+  },
+  "started_utc": "2026-10-28T09:29:19.344636+00:00"
+}

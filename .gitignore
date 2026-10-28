@@ -7,10 +7,11 @@ models/*/
 models/*.json
 vendor/
 runtime/
-results/**/runs/
+# Judgment artifacts are tracked; WAV copies in run folders duplicate audio/ and stay ignored.
 results/**/*.wav
-results/**/*.jsonl
-results/**/*.csv
-results/**/status.json
+results/**/review/
+results/**/selected/
+results/**/rejected/
+results/**/errors/
 *.tar.gz
 *.zip

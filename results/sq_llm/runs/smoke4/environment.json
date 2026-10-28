@@ -1,0 +1,13 @@
+{
+  "python": "3.10.17 (main, Apr  9 2025, 04:03:39) [Clang 20.1.0 ]",
+  "torch": "2.6.0+cu124",
+  "cuda": "12.4",
+  "gpu": "NVIDIA A100 80GB PCIe",
+  "packages": {
+    "transformers": "4.52.4",
+    "accelerate": "1.6.0",
+    "soundfile": "0.13.1",
+    "librosa": "0.10.2.post1",
+    "numpy": "1.26.4"
+  }
+}

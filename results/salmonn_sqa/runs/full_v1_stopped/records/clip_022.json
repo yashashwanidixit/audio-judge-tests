@@ -1,0 +1,21 @@
+{
+  "clip_id": "clip_022",
+  "file": "audio/clip_022.wav",
+  "split": "heldout",
+  "duration_s": 13.8,
+  "sha256": "59787665647e8b055581f319b27e7e0d7271214444dd1baf90f5c6d40929d500",
+  "model": "salmonn_sqa",
+  "windows": [
+    {
+      "start_s": 0.0,
+      "end_s": 13.8,
+      "raw_file": "results/salmonn_sqa/runs/full/raw/clip_022_00.txt",
+      "decision": "review",
+      "parse_error": "JSONDecodeError: Invalid \\escape: line 2 column 6 (char 7)"
+    }
+  ],
+  "decision": "review",
+  "assessed_full_audio": true,
+  "elapsed_s": 4.663918495178223,
+  "peak_gpu_memory_gib": 15.525872707366943
+}

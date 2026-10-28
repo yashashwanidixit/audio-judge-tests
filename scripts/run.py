@@ -39,7 +39,7 @@ def main():
                   model_lock_sha256=sha256(ROOT / 'models.lock.json'),
                   input_sha256=sha256(ROOT / 'inputs.jsonl'), requested_ids=[r['clip_id'] for r in rows],
                   window_s=20, overlap_s=2, max_new_tokens=args.max_new_tokens,
-                  routing_policy='strict-rubric-v1', seed=20261028)
+                  routing_policy='strict-rubric-v1', seed=20261028, context_version='clip-id-v3-prefix')
     if args.resume and (out / 'run.json').exists():
         if json.loads((out / 'run.json').read_text())['config'] != config:
             raise ValueError('Cannot resume with changed prompt, inputs, checkpoints or generation settings')
@@ -99,11 +99,13 @@ def main():
                         segment = resample_poly(audio[begin:end], 16000//divisor, sr//divisor)
                         wav = raw_base.with_suffix('.wav')
                         sf.write(wav, segment, 16000, subtype='PCM_16')
-                        context = (f'\nclip_id: {item["clip_id"]}\nWindow covers {begin/sr:.3f}–{end/sr:.3f} seconds '
+                        context = (f'\nclip_id: {item["clip_id"]}\nSet the JSON clip_id value to exactly "{item["clip_id"]}".\nWindow covers {begin/sr:.3f}–{end/sr:.3f} seconds '
                                    f'of the {item["duration_s"]:.3f}-second original. Issue times are WINDOW-RELATIVE. '
                                    f'This is the original opening: {begin == 0}. Original ending: {end == len(audio)}. '
                                    'Ignore boundary cuts at any artificial internal edge.')
-                        text = infer(wav, prompt + context, args.max_new_tokens)
+                        # Fixed schema prefix: the known clip_id is written by code, and the model writes the rest.
+                        prefix = f'{{"clip_id": "{item["clip_id"]}", "decision": "'
+                        text = infer(wav, prompt + context, args.max_new_tokens, prefix)
                         raw_base.with_suffix('.txt').write_text(text)
                         window['raw_file'] = str(raw_base.with_suffix('.txt').relative_to(ROOT))
                         try:

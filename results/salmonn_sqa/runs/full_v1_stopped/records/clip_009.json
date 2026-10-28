@@ -1,0 +1,35 @@
+{
+  "clip_id": "clip_009",
+  "file": "audio/clip_009.wav",
+  "split": "heldout",
+  "duration_s": 51.43,
+  "sha256": "a0cb332b2b90c3a82ae1a8b95aa7b0e3ed98ca6ac8a254de1e93601bf8aac452",
+  "model": "salmonn_sqa",
+  "windows": [
+    {
+      "start_s": 0.0,
+      "end_s": 20.0,
+      "raw_file": "results/salmonn_sqa/runs/full/raw/clip_009_00.txt",
+      "decision": "review",
+      "parse_error": "JSONDecodeError: Invalid \\escape: line 2 column 6 (char 7)"
+    },
+    {
+      "start_s": 18.0,
+      "end_s": 38.0,
+      "raw_file": "results/salmonn_sqa/runs/full/raw/clip_009_01.txt",
+      "decision": "review",
+      "parse_error": "JSONDecodeError: Invalid \\escape: line 2 column 6 (char 7)"
+    },
+    {
+      "start_s": 31.43,
+      "end_s": 51.43,
+      "raw_file": "results/salmonn_sqa/runs/full/raw/clip_009_02.txt",
+      "decision": "review",
+      "parse_error": "JSONDecodeError: Invalid \\escape: line 2 column 6 (char 7)"
+    }
+  ],
+  "decision": "review",
+  "assessed_full_audio": true,
+  "elapsed_s": 12.668946981430054,
+  "peak_gpu_memory_gib": 15.525865077972412
+}

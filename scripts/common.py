@@ -68,6 +68,8 @@ def parse_judgment(raw, clip_id, duration_s):
                    parse_constant=lambda s: (_ for _ in ()).throw(ValueError('Non-finite JSON number')))
     if not isinstance(j, dict) or set(j) != FIELDS:
         raise ValueError('Missing or unexpected judgment fields')
+    if isinstance(j.get('decision'), str):
+        j['decision'] = j['decision'].strip().lower()
     if j['clip_id'] != clip_id or j['decision'] not in ('accept', 'reject', 'review'):
         raise ValueError('Invalid clip id or verdict')
     if type(j['audio_access']) is not bool or type(j['critical_uncertainty']) is not bool:

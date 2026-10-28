@@ -1,0 +1,14 @@
+{
+  "model": "sq_llm",
+  "state": "complete",
+  "requested": 1,
+  "recorded": 1,
+  "counts": {
+    "review": 1
+  },
+  "elapsed_s": 57.455012798309326,
+  "pending": [],
+  "error": null,
+  "valid_json_windows": 1,
+  "format_failure_windows": 0
+}

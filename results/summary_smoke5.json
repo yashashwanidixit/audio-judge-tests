@@ -1,0 +1,22 @@
+{
+  "sq_llm": {
+    "recorded": 1,
+    "counts": {
+      "review": 1
+    },
+    "pending": 46,
+    "verified_audio_copies": true,
+    "valid_json_windows": 1,
+    "format_failure_windows": 0
+  },
+  "salmonn_sqa": {
+    "recorded": 1,
+    "counts": {
+      "review": 1
+    },
+    "pending": 46,
+    "verified_audio_copies": true,
+    "valid_json_windows": 1,
+    "format_failure_windows": 0
+  }
+}

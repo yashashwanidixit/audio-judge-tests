@@ -1,0 +1,32 @@
+{
+  "model": "salmonn_sqa",
+  "state": "running",
+  "requested": 47,
+  "recorded": 31,
+  "counts": {
+    "review": 25,
+    "accept": 6
+  },
+  "elapsed_s": 494.34614419937134,
+  "pending": [
+    "clip_032",
+    "clip_033",
+    "clip_034",
+    "clip_035",
+    "clip_036",
+    "clip_037",
+    "clip_038",
+    "clip_039",
+    "clip_040",
+    "clip_041",
+    "clip_042",
+    "clip_043",
+    "clip_044",
+    "clip_045",
+    "clip_046",
+    "clip_047"
+  ],
+  "error": null,
+  "valid_json_windows": 16,
+  "format_failure_windows": 25
+}

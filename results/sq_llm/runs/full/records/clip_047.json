@@ -1,0 +1,80 @@
+{
+  "clip_id": "clip_047",
+  "file": "audio/clip_047.wav",
+  "split": "heldout",
+  "duration_s": 51.44,
+  "sha256": "15284f4a857611cb2fda523c92aca31c6e3ca07a1866b4a62b4630eeea5419ff",
+  "model": "sq_llm",
+  "windows": [
+    {
+      "start_s": 0.0,
+      "end_s": 20.0,
+      "raw_file": "results/sq_llm/runs/full/raw/clip_047_00.txt",
+      "decision": "review",
+      "model_judgment": {
+        "clip_id": "clip_047",
+        "decision": "reject",
+        "audio_access": true,
+        "intelligibility": 4,
+        "second_speech": "absent",
+        "noise_masking": 0,
+        "music_masking": 0,
+        "distortion": 0,
+        "boundary_damage": 0,
+        "language": "hindi",
+        "critical_uncertainty": false,
+        "reason": "confirmed intelligible words from another person",
+        "issues": []
+      },
+      "validation_warning": "unsupported_rejection"
+    },
+    {
+      "start_s": 18.0,
+      "end_s": 38.0,
+      "raw_file": "results/sq_llm/runs/full/raw/clip_047_01.txt",
+      "decision": "review",
+      "model_judgment": {
+        "clip_id": "clip_047",
+        "decision": "reject",
+        "audio_access": true,
+        "intelligibility": 0,
+        "second_speech": "absent",
+        "noise_masking": 0,
+        "music_masking": 0,
+        "distortion": 0,
+        "boundary_damage": 0,
+        "language": "hindi",
+        "critical_uncertainty": true,
+        "reason": "confirmed intelligible wordss from another person; fails as one of one target",
+        "issues": []
+      },
+      "validation_warning": "unsupported_rejection"
+    },
+    {
+      "start_s": 31.44,
+      "end_s": 51.44,
+      "raw_file": "results/sq_llm/runs/full/raw/clip_047_02.txt",
+      "decision": "review",
+      "model_judgment": {
+        "clip_id": "clip_047",
+        "decision": "reject",
+        "audio_access": true,
+        "intelligibility": 0,
+        "second_speech": "absent",
+        "noise_masking": 0,
+        "music_masking": 0,
+        "distortion": 0,
+        "boundary_damage": 0,
+        "language": "hindi",
+        "critical_uncertainty": true,
+        "reason": "confirmed intelligible wordss from another person; fails as one of one one speaker rule.",
+        "issues": []
+      },
+      "validation_warning": "unsupported_rejection"
+    }
+  ],
+  "decision": "review",
+  "assessed_full_audio": true,
+  "elapsed_s": 8.84456992149353,
+  "peak_gpu_memory_gib": 17.457523822784424
+}

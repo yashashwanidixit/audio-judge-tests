@@ -1,0 +1,15 @@
+{
+  "model": "salmonn_sqa",
+  "state": "complete",
+  "requested": 47,
+  "recorded": 47,
+  "counts": {
+    "review": 40,
+    "accept": 7
+  },
+  "elapsed_s": 584.199672460556,
+  "pending": [],
+  "error": null,
+  "valid_json_windows": 68,
+  "format_failure_windows": 0
+}

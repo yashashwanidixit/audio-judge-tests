@@ -1,0 +1,17 @@
+{
+  "config": {
+    "model": "sq_llm",
+    "prompt_sha256": "581f7715d09644f2d49642512e6745d779b8a809c91302f1c81c4d8c8e3bd7c9",
+    "model_lock_sha256": "e5274353cf499f978e328168bebcc2c734ee480062f3870427c072f8b1814604",
+    "input_sha256": "12a8efa5bf0639b2f29fedfb4b09931b7dbcb620f988d023167229d053d8bff5",
+    "requested_ids": [
+      "clip_001"
+    ],
+    "window_s": 20,
+    "overlap_s": 2,
+    "max_new_tokens": 1024,
+    "routing_policy": "strict-rubric-v1",
+    "seed": 20261028
+  },
+  "started_utc": "2026-10-28T09:55:26.825778+00:00"
+}

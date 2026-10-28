@@ -1,0 +1,14 @@
+{
+  "model": "salmonn_sqa",
+  "state": "loading",
+  "requested": 1,
+  "recorded": 0,
+  "counts": {},
+  "elapsed_s": 0.001012563705444336,
+  "pending": [
+    "clip_001"
+  ],
+  "error": null,
+  "valid_json_windows": 0,
+  "format_failure_windows": 0
+}

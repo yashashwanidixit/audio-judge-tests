@@ -1,0 +1,23 @@
+```json
+{
+  "clip_id": "clip_00c",
+  "decision": "reject",
+  "audio_access": false,
+  "intelligibility": 0,
+  "second_speech": "absent",
+  "noise_masking": null,
+  "music_masking": null,
+  "distortion": null,
+  "boundary_damage": null,
+  "language": "hindi",
+  "critical_uncertainty": "uncertain",
+  "reason": "confirmed intelligible words from another person; no usable speech; or intelligibility 0 due to actual acoustic loss",
+  "issues": [
+    {
+      "category": "second_speech",
+      "start_s": 0.0,
+  "endd_s": 1.0,
+  "evidence": "clear rejection",
+  "heard_words": "no second speaker"
+}
+```

@@ -1,0 +1,58 @@
+{
+  "clip_id": "clip_005",
+  "file": "audio/clip_005.wav",
+  "split": "heldout",
+  "duration_s": 24.816625,
+  "sha256": "9b446c686d15d4209003e4bf1b6f9dcd36cefcd3ff5c70d8fd6bb4cc07844b60",
+  "model": "salmonn_sqa",
+  "windows": [
+    {
+      "start_s": 0.0,
+      "end_s": 20.0,
+      "raw_file": "results/salmonn_sqa/runs/full/raw/clip_005_00.txt",
+      "decision": "accept",
+      "model_judgment": {
+        "clip_id": "clip_005",
+        "decision": "accept",
+        "audio_access": true,
+        "intelligibility": 4,
+        "second_speech": "absent",
+        "noise_masking": 0,
+        "music_masking": 0,
+        "distortion": 0,
+        "boundary_damage": 0,
+        "language": "hindi",
+        "critical_uncertainty": false,
+        "reason": "short observed evidence",
+        "issues": []
+      },
+      "validation_warning": null
+    },
+    {
+      "start_s": 4.816625,
+      "end_s": 24.816625,
+      "raw_file": "results/salmonn_sqa/runs/full/raw/clip_005_01.txt",
+      "decision": "accept",
+      "model_judgment": {
+        "clip_id": "clip_005",
+        "decision": "accept",
+        "audio_access": true,
+        "intelligibility": 4,
+        "second_speech": "absent",
+        "noise_masking": 0,
+        "music_masking": 0,
+        "distortion": 0,
+        "boundary_damage": 0,
+        "language": "hindi",
+        "critical_uncertainty": false,
+        "reason": "short observed evidence",
+        "issues": []
+      },
+      "validation_warning": null
+    }
+  ],
+  "decision": "accept",
+  "assessed_full_audio": true,
+  "elapsed_s": 7.443334579467773,
+  "peak_gpu_memory_gib": 15.52245044708252
+}
