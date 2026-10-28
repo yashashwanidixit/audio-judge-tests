@@ -100,6 +100,7 @@ def load_salmonn():
                           min_length=1, repetition_penalty=1., length_penalty=1.)
         with torch.inference_mode(), torch.autocast('cuda', dtype=torch.float16):
             continuation = model.generate(sample, generation, prompts=wrapped)[0]
-        return prefix + continuation.removeprefix('<s>').removesuffix('</s>')
+        # The verdict token can start with a space after the prefix's closing quote; JSON does not need it.
+        return prefix + continuation.removeprefix('<s>').removesuffix('</s>').lstrip()
 
     return infer
