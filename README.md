@@ -1,7 +1,7 @@
 # Hindi audio judge tests — SQ-LLM and SALMONN-SQA
 
 Standalone experiment for **one NVIDIA A100 80 GB**, running the two models
-**sequentially** on the same 47 real audio clips. Start with [HANDOFF.md](HANDOFF.md)
+**sequentially** on the same 200 real audio clips. Start with [HANDOFF.md](HANDOFF.md)
 for the exact command sequence and expected results.
 
 The repository includes the WAVs, hash manifest, prompts, inference/validation code,
@@ -42,13 +42,13 @@ You do not need to create folders manually; the runner creates them:
 ```text
 results/
   sq_llm/runs/full/
-    selected/       # original WAV copies accepted by the validated rubric
+    selected/       # original WAV copies accepted by the response-validated rubric
     rejected/       # original WAV copies rejected with supporting evidence
     review/         # uncertainty, inconsistent verdict, or malformed JSON
     errors/         # inference/preprocessing failure; not a model rejection
     raw/            # each 16 kHz audio window and exact model response
     records/        # one structured result per processed original clip
-    results.jsonl   # consolidated, resumable results for the 47 originals
+    results.jsonl   # consolidated, resumable results for the 200 originals
     status.json     # counts, pending ids, timing and JSON validity
     run.json        # prompt/input/checkpoint fingerprints and settings
     environment.json
@@ -69,7 +69,7 @@ results/
 
 Smoke tests use separate `runs/smoke/` folders. Every processed original appears
 in exactly one decision folder for that model. `selected + rejected + review +
-errors = 47` after a full run. The counts themselves are **not predetermined**.
+errors = 200` after a full run. The counts themselves are **not predetermined**.
 Original `audio/` files are never modified. Review/error clips are not hidden in
 the rejected folder; they are not justified automatic discards.
 
@@ -118,16 +118,17 @@ run name rather than overwriting an experiment.
 
 ## Test set and limitations
 
-47 unique WAVs, 14.4 minutes, 24 kHz mono PCM16, copied unchanged from the prior
-gate-pass challenge set. There are 12 prior human-second-voice positives missed
-by the historical gates, five annotated background-sound cases, ten single-voice
-control candidates, ten low-SNR challenges and ten borderline examples. These
-are not 47 gold-labeled accept/reject decisions. No confirmed music-positive or
-unusable-noise class is claimed. `human_review.csv` is a blank, hash-bound form.
+200 unique WAVs, 53.58 minutes, 24 kHz mono PCM16. The original 47 challenge
+clips are retained unchanged; their manifest is frozen in `datasets/original_47/`.
+153 additions include eight prior second-voice positives, 16 listening controls,
+16 historical warning challenges, eight naturally short clips (2–5 s), and 105
+corpus-stratified random samples. Details are in `dataset.json`. These are not
+200 gold-labeled accept/reject decisions. No confirmed music-positive or
+unusable-noise class is claimed. Existing human review entries are preserved.
 
 `docs/reference_annotations.jsonl` preserves selection provenance and provisional
-prior labels for reviewers. It is never passed to a model. The 12/35 dev/heldout
-assignment is retained, but this requested run processes all 47 with a fixed
+prior labels for reviewers. It is never passed to a model. The original split assignments are retained; the expanded set has 69 dev and 131
+heldout clips. This requested run processes all 200 with a fixed
 prompt; it is not a heldout accuracy evaluation until independent gold labeling.
 
 Local verification covers audio hashes, full window coverage, JSON validation,
@@ -135,6 +136,14 @@ routing and report integrity. **GPU inference and the complete CUDA environments
 have not been executed on this CPU-only preparation machine.** A successful smoke
 test on your A100 is required before claiming compatibility or reporting timings.
 Neither specialist has established Hindi filtering reliability under this policy.
+
+## Local baseline comparison
+
+The expanded 200-clip set has been run through the frozen current `gate-v0.4.1`
+signal gates, followed by NISQA on every clip. See `BASELINE_RESULTS.md` for counts,
+limitations, and result locations. These are separate from the two specialist
+runs above. Your existing top-level `accepted/` and `rejected/` folders are
+preserved and are not baseline outputs.
 
 Licenses differ between code, base models and fine-tuned weights. See
 [THIRD_PARTY.md](THIRD_PARTY.md); distributing this private test repository does

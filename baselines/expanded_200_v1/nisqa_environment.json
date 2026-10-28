@@ -1,0 +1,8 @@
+{
+  "torch": "2.14.1+cpu",
+  "device": "cpu",
+  "checkpoint_sha256": "7ec4cf937514dd3f8860b21e66fabd8ca87a168572675ef8d979c4c4ad2e805c",
+  "source_commit": "fe84f0f252abec382b24367d5b22498a7ce34dbb",
+  "input_manifest_sha256": "70312c50c23cf4656b1cdbcbe81bcaac67d02717479782312d4636c5ec5e7daf",
+  "gate_results_sha256": "6737dc988babe524e548209cb7b12d7d7b0832036797ad8e1cbf2b1eb62e38ac"
+}

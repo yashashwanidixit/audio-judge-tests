@@ -1,5 +1,9 @@
 # Proposed rubric and evaluation plan
 
+Historical design note for the original 47-clip pilot. The current set has 200
+clips; see `../dataset.json` and `../BASELINE_RESULTS.md` for the expansion and
+completed baseline runs. Original pilot counts below describe the frozen subset.
+
 This is a pilot policy, not an empirically optimal threshold set. Optimization needs
 fresh human labels and a stated cost for losing useful clips versus accepting bad
 ones. No production gate policy is changed by this folder.

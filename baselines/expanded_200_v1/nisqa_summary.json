@@ -1,0 +1,13 @@
+{
+  "model": "NISQA v2",
+  "state": "complete",
+  "requested": 200,
+  "recorded": 200,
+  "counts": {
+    "reject": 64,
+    "review": 89,
+    "accept": 47
+  },
+  "elapsed_s": 90.50605201721191,
+  "policy": "nisqa-acoustic-pilot-v2-48khz"
+}

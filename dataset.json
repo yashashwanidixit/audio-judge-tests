@@ -1,0 +1,49 @@
+{
+  "version": "expanded_200_v1",
+  "seed": 20261028,
+  "clip_count": 200,
+  "original_clips_retained": 47,
+  "added": 153,
+  "duration_s": 3214.5062083333332,
+  "corpora": {
+    "spring_r1_call-side": 10,
+    "railkosh": 26,
+    "rural_women_talking": 21,
+    "spring_inx": 18,
+    "spring_r1_M": 8,
+    "vaani_transcribed": 23,
+    "spring_r2_M": 10,
+    "indicvoices": 22,
+    "digital_green_agri": 24,
+    "rural_women_v2": 16,
+    "indicvoices_conversation": 4,
+    "mann_ki_baat": 18
+  },
+  "selection_buckets": {
+    "borderline_muffled": 2,
+    "low_snr_challenge": 10,
+    "human_second_voice_missed": 12,
+    "borderline_low_level": 2,
+    "single_voice_control_candidate": 10,
+    "borderline_hum": 2,
+    "noise_keep_candidate": 5,
+    "borderline_clipping": 2,
+    "borderline_inner_silence": 2,
+    "corpus_stratified_random": 105,
+    "additional_prior_second_voice": 8,
+    "additional_listening_control": 16,
+    "natural_short_clip_hard_gate_challenge": 8,
+    "historical_repeat_challenge": 2,
+    "historical_repeat_part_challenge": 2,
+    "historical_low_level_challenge": 3,
+    "historical_clipping_challenge": 3,
+    "historical_hum_challenge": 1,
+    "historical_inner_silence_challenge": 3,
+    "historical_looped_challenge": 2
+  },
+  "splits": {
+    "heldout": 131,
+    "dev": 69
+  },
+  "note": "Purposive challenge expansion with a random corpus-stratified component; not a production prevalence sample. Includes eight real clips under 5 seconds to test hard gates. No synthetic damage or selection based on new gate/NISQA outcomes."
+}

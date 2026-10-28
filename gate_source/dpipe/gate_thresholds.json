@@ -1,0 +1,36 @@
+{
+  "version": "gate-thresholds-v0.4.1 (28 Oct 2026; inner silence cap; DC-offset gate removed)",
+  "note": "Warn thresholds of the candidate checks, one set per side (PR #106): open_source is tuned by Natural (Yashashwani), creator by Mayookh. Every value is a placeholder until reviewed labels validate it: a candidate warns and sends the clip to review, it never rejects. Hard rejects are not here: they are fixed in dpipe/gate.py and the same for every source.",
+  "sets": {
+    "open_source": {
+      "clipping":      {"warn_if": "above", "value": 0.001, "status": "placeholder", "evidence": "floor v2 clipping_ratio, moved to warn on #106 (lead, 26 Oct)"},
+      "inner_silence": {"warn_if": "above", "value": 0.6, "status": "placeholder", "evidence": "relative quiet capped at -40 dBFS; >=0.2 s runs, >60% warns; local 2233-clip regression, provisional"},
+      "low_level":     {"warn_if": "below", "value": -50.0, "status": "placeholder", "evidence": "floor v3 level (41 blind clips, PR #72 calibration/), moved to warn on #106"},
+      "muffled":       {"warn_if": "below", "value": 3000.0, "status": "placeholder", "evidence": "floor v2/v3 bandwidth_hz_eff, moved to warn on #106"},
+      "hum":           {"warn_if": "above", "value": 0.5, "status": "placeholder", "evidence": "PR #72 tiers_proto/audio_gates.py, synthetic signals only"},
+      "looped":        {"warn_if": "at_or_below", "value": 0.25, "status": "placeholder", "evidence": "PR #72 tiers_proto/audio_gates.py; same bit-error cutoff as record 0010"},
+      "repeat":        {"warn_if": "at_or_below", "value": 0.25, "status": "placeholder", "evidence": "record 0010 (synthetic copies, RailKosh); false-match rate on other sources not measured"},
+      "repeat_part":   {"warn_if": "at_or_above", "value": 3.0, "status": "placeholder", "evidence": "shared stretch in seconds (3 s windows at bit error <= 0.25); not measured on real repeats"},
+      "language":      {"warn_if": "below", "value": 0.5, "status": "placeholder", "evidence": "Whisper p(hi)+p(ur) from scripts/gate_evidence_whisper.py; warn and review only (#106), never a hard non-Hindi filter"},
+      "intelligibility": {"warn_if": "below", "value": 0.5, "status": "placeholder", "evidence": "mean Whisper word probability; not calibrated against listening"},
+      "music":         {"warn_if": "above", "value": 0.5, "status": "placeholder", "evidence": "music probability from a music detector; no runner yet"},
+      "second_voice_time": {"warn_if": "at_or_above", "value": 0.5, "status": "placeholder", "evidence": "D6 on #61: other speaker >= 0.5 s (DiariZen large v2, #86)"},
+      "second_voice_words": {"warn_if": "at_or_above", "value": 1, "status": "placeholder", "evidence": "D6 on #61: >= 1 Whisper word in the other speaker's turns (#86)"}
+    },
+    "creator": {
+      "clipping":      {"warn_if": "above", "value": 0.001, "status": "placeholder", "evidence": "same start as open_source; Mayookh tunes"},
+      "inner_silence": {"warn_if": "above", "value": 0.6, "status": "placeholder", "evidence": "same gate-only -40 dBFS cap as open_source; >60% warns"},
+      "low_level":     {"warn_if": "below", "value": -50.0, "status": "placeholder", "evidence": "same start as open_source; Mayookh tunes"},
+      "muffled":       {"warn_if": "below", "value": 3000.0, "status": "placeholder", "evidence": "same start as open_source; Mayookh tunes"},
+      "hum":           {"warn_if": "above", "value": 0.5, "status": "placeholder", "evidence": "same start as open_source; Mayookh tunes"},
+      "looped":        {"warn_if": "at_or_below", "value": 0.25, "status": "placeholder", "evidence": "same start as open_source; Mayookh tunes"},
+      "repeat":        {"warn_if": "at_or_below", "value": 0.25, "status": "placeholder", "evidence": "same start as open_source; Mayookh tunes"},
+      "repeat_part":   {"warn_if": "at_or_above", "value": 3.0, "status": "placeholder", "evidence": "same start as open_source; Mayookh tunes"},
+      "language":      {"warn_if": "below", "value": 0.5, "status": "placeholder", "evidence": "same start as open_source; Mayookh tunes"},
+      "intelligibility": {"warn_if": "below", "value": 0.5, "status": "placeholder", "evidence": "same start as open_source; Mayookh tunes"},
+      "music":         {"warn_if": "above", "value": 0.5, "status": "placeholder", "evidence": "same start as open_source; Mayookh tunes"},
+      "second_voice_time": {"warn_if": "at_or_above", "value": 0.5, "status": "placeholder", "evidence": "same start as open_source; Mayookh tunes"},
+      "second_voice_words": {"warn_if": "at_or_above", "value": 1, "status": "placeholder", "evidence": "same start as open_source; Mayookh tunes"}
+    }
+  }
+}

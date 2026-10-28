@@ -1,0 +1,12 @@
+{
+  "id": "nisqa-acoustic-pilot-v2-48khz",
+  "window_s": 6,
+  "overlap_s": 3,
+  "analysis_sample_rate": 48000,
+  "selection": "mean window MOS >=3.5 and every window MOS >=3.0",
+  "rejection": "any window MOS <2.0",
+  "review": "otherwise",
+  "scope": "Uncalibrated acoustic quality proxy only. Not speaker, language or verbatim-intelligibility certification.",
+  "preprocessing": "Official NISQA mel preprocessing with ms_sr explicitly set to 48000 to cover its 20 kHz mel range; resampling adds no genuine source bandwidth. Original WAVs unchanged.",
+  "difference_from_old_47_run": "Earlier local baseline used native 24 kHz and emitted empty-mel-filter warnings; these v2 scores should not be treated as identical preprocessing."
+}

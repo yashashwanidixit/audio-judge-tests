@@ -14,6 +14,7 @@ no commercial or redistribution clearance is asserted.
 | Vicuna-7B-v1.5 | [Publisher card](https://huggingface.co/lmsys/vicuna-7b-v1.5) | Llama 2 Community License terms. |
 | BEATs | [Microsoft project](https://github.com/microsoft/unilm/tree/master/beats) | Upstream implementation refers to its root license; inspect applicable checkpoint terms separately. |
 | BEATs mirror fallback | [camenduru/beats](https://huggingface.co/camenduru/beats) | Community artifact mirror, not the original publisher; explicit source/version/hash recorded. |
+| NISQA baseline | [Official repository](https://github.com/gabrielmittag/NISQA#paper-and-license) | MIT code; CC BY-NC-SA 4.0 pretrained weights, downloaded locally and not committed. |
 | Audio clips | `docs/reference_annotations.jsonl` records corpus/source interval and hash | Existing local test copies; no new dataset license granted. This subset is a private evaluation bundle, not a generally cleared public dataset release. |
 
 Keep upstream copyright/license notices. Do not publish this repository's audio or

@@ -1,0 +1,14 @@
+{
+  "rule": "gate-v0.4.1",
+  "origin": "Minhaj railkosh_gates_selected/gate_source/dpipe, latest locally executed gate snapshot on 2026-10-28",
+  "files_sha256": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gate.py": "a639c6ef8b11f7bad80a3eab94899b14d2e4d326aae93e6dcc2ac989aeef8a57",
+    "checks.py": "389ce6386c64cecdb69e56c76e4654f20c499be54e0eaec6e787f91110fcbb1d",
+    "audio.py": "98df79076c56ce4255f12b144a816469a380cd61e5ef143797a2b1fe9076ce00",
+    "features.py": "06dc5d066cf4c86cee660757e09f55cab67955610b1bc17dd64eb1e76a755f9b",
+    "segment.py": "faaf2867182d7fb6644f616525e7c95d9183d233779316c38acb896aa5984f3d",
+    "validate.py": "21596b4715d49ec987f234c0fb6653b43d7aab867efd4942c061030f83776aa9",
+    "gate_thresholds.json": "d716d660531365f71681c29deb73084518d923fce2ff468af362c01559dcdc0c"
+  }
+}

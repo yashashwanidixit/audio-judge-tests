@@ -2,17 +2,19 @@
 
 ## Objective
 
-Run the released **SQ-LLM** and **SALMONN-SQA** fine-tunes on the same 47 WAVs.
+Run the released **SQ-LLM** and **SALMONN-SQA** fine-tunes on the same 200 WAVs.
 For each model, copy accepted clips into `selected/` and justified rejects into
 `rejected/`. Preserve uncertainty in `review/` and execution failures in `errors/`.
 Save exact responses, structured evidence, checkpoint versions and a comparison.
 
 ## Current state
 
-- All 47 source WAVs are bundled, hash-verified and ready.
+- All 200 source WAVs are bundled, hash-verified and ready.
 - Runtime prompt, separate environment setup, pinned downloads and batch runners
   are included. No path into the original Minhaj checkout is required.
 - CPU unit tests and input checks passed. GPU inference has **not** been run.
+- The expanded set has additionally completed local quality-gate and NISQA baselines;
+  see BASELINE_RESULTS.md. Do not confuse those with SQ-LLM/SALMONN judgments.
 - Large weights are **not bundled in Git**: download them on the GPU host using
   step 3. This also retrieves SALMONN's exact upstream inference code and notices.
 - No GPU instance has been rented by these scripts. Run the models sequentially.
@@ -30,7 +32,7 @@ python3 scripts/preflight.py --inputs-only
 
 Expected: A100 with 80 GB VRAM (not a small MIG partition), approximately 100 GB
 free disk for environments/checkpoints/cache, preferably 64 GB host RAM. Audio
-preflight must report **47 unique clips, 14.40 minutes** with no hash error.
+preflight must report **200 unique clips, 53.58 minutes** with no hash error.
 Use your authenticated GitHub account for this private repository.
 
 ## 2. Install the two environments
@@ -100,7 +102,18 @@ Resume retains completed reviews too. If a completed malformed response needs
 regeneration, choose a fresh run name such as `smoke2` rather than altering history.
 Use the same new name for both models when generating a comparison.
 
-## 5. Full run — sequentially, all 47 clips
+## 5. Full run — sequentially, all 200 clips
+
+If you already have a 47-clip run named `full`, preserve it and use a new name:
+
+```bash
+.venv-sq_llm/bin/python scripts/run.py --model sq_llm --run-name expanded200
+.venv-salmonn_sqa/bin/python scripts/run.py --model salmonn_sqa --run-name expanded200
+python3 scripts/report.py --run-name expanded200
+```
+
+Do not resume a 47-clip run against the changed 200-clip input manifest. For a
+fresh clone with no prior `full` run, the standard commands below are sufficient.
 
 ```bash
 bash scripts/run_all.sh full
@@ -139,8 +152,8 @@ must match the originals byte for byte. Selection counts are unknown until run.
 python3 scripts/report.py --run-name full
 ```
 
-Expected: **47 recorded originals per model**, zero pending and ideally zero
-inference errors; selected + rejected + review + errors equals 47. The report
+Expected: **200 recorded originals per model**, zero pending and ideally zero
+inference errors; selected + rejected + review + errors equals 200. The report
 verifies hashes and exclusive folder membership, then writes:
 
 - `results/comparison_full.csv`: the two decisions side by side for every clip.

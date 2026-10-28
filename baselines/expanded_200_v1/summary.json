@@ -1,0 +1,147 @@
+{
+  "dataset": {
+    "version": "expanded_200_v1",
+    "seed": 20261028,
+    "clip_count": 200,
+    "original_clips_retained": 47,
+    "added": 153,
+    "duration_s": 3214.5062083333332,
+    "corpora": {
+      "spring_r1_call-side": 10,
+      "railkosh": 26,
+      "rural_women_talking": 21,
+      "spring_inx": 18,
+      "spring_r1_M": 8,
+      "vaani_transcribed": 23,
+      "spring_r2_M": 10,
+      "indicvoices": 22,
+      "digital_green_agri": 24,
+      "rural_women_v2": 16,
+      "indicvoices_conversation": 4,
+      "mann_ki_baat": 18
+    },
+    "selection_buckets": {
+      "borderline_muffled": 2,
+      "low_snr_challenge": 10,
+      "human_second_voice_missed": 12,
+      "borderline_low_level": 2,
+      "single_voice_control_candidate": 10,
+      "borderline_hum": 2,
+      "noise_keep_candidate": 5,
+      "borderline_clipping": 2,
+      "borderline_inner_silence": 2,
+      "corpus_stratified_random": 105,
+      "additional_prior_second_voice": 8,
+      "additional_listening_control": 16,
+      "natural_short_clip_hard_gate_challenge": 8,
+      "historical_repeat_challenge": 2,
+      "historical_repeat_part_challenge": 2,
+      "historical_low_level_challenge": 3,
+      "historical_clipping_challenge": 3,
+      "historical_hum_challenge": 1,
+      "historical_inner_silence_challenge": 3,
+      "historical_looped_challenge": 2
+    },
+    "splits": {
+      "heldout": 131,
+      "dev": 69
+    },
+    "note": "Purposive challenge expansion with a random corpus-stratified component; not a production prevalence sample. Includes eight real clips under 5 seconds to test hard gates. No synthetic damage or selection based on new gate/NISQA outcomes."
+  },
+  "quality_gates": {
+    "rule": "gate-v0.4.1",
+    "clips": 200,
+    "counts": {
+      "warn": 174,
+      "pass": 18,
+      "reject": 8
+    },
+    "signal_only_counts": {
+      "pass": 177,
+      "reject": 8,
+      "warn": 15
+    },
+    "warnings": {
+      "unknown:language": 174,
+      "unknown:intelligibility": 174,
+      "unknown:second_voice_time": 147,
+      "unknown:second_voice_words": 147,
+      "second_voice_time": 6,
+      "language": 1,
+      "intelligibility": 2,
+      "low_level": 3,
+      "clipping": 3,
+      "hum": 1,
+      "second_voice_words": 2,
+      "inner_silence": 3,
+      "looped": 2,
+      "repeat": 3
+    },
+    "model_evidence_available": {
+      "language": 26,
+      "intelligibility": 26,
+      "music": 0,
+      "second_voice_time": 53,
+      "second_voice_words": 53
+    },
+    "elapsed_s": 48.91122794151306,
+    "source_snapshot_sha256": "45fb52e558d49cbc312c161730eee768d1d0620eb665922012c7a34b27437688",
+    "repeat_pool": 200,
+    "note": "Current signal checks rerun on every clip. Existing hash-matched model evidence reused where available; unavailable detectors are explicitly missing, never passed. No new ASR, diarization or music inference. Candidate warnings require review, not rejection."
+  },
+  "nisqa": {
+    "model": "NISQA v2",
+    "state": "complete",
+    "requested": 200,
+    "recorded": 200,
+    "counts": {
+      "reject": 64,
+      "review": 89,
+      "accept": 47
+    },
+    "elapsed_s": 90.50605201721191,
+    "policy": "nisqa-acoustic-pilot-v2-48khz"
+  },
+  "signal_gate_vs_nisqa": [
+    {
+      "signal_gate": "pass",
+      "nisqa": "accept",
+      "clips": 43
+    },
+    {
+      "signal_gate": "pass",
+      "nisqa": "reject",
+      "clips": 52
+    },
+    {
+      "signal_gate": "pass",
+      "nisqa": "review",
+      "clips": 82
+    },
+    {
+      "signal_gate": "reject",
+      "nisqa": "accept",
+      "clips": 3
+    },
+    {
+      "signal_gate": "reject",
+      "nisqa": "review",
+      "clips": 5
+    },
+    {
+      "signal_gate": "warn",
+      "nisqa": "accept",
+      "clips": 1
+    },
+    {
+      "signal_gate": "warn",
+      "nisqa": "reject",
+      "clips": 12
+    },
+    {
+      "signal_gate": "warn",
+      "nisqa": "review",
+      "clips": 2
+    }
+  ]
+}

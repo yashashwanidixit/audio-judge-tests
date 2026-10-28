@@ -73,7 +73,12 @@ class TestRouting(unittest.TestCase):
         self.assertEqual(aggregate([{'decision':'accept'}]), 'accept')
 
     def test_bundled_audio_is_complete_and_hash_verified(self):
-        self.assertEqual(len(inputs()), 47)
+        self.assertEqual(len(inputs()), 200)
+
+    def test_original_47_ids_hashes_and_splits_preserved(self):
+        root=Path(__file__).resolve().parents[1]
+        original=[json.loads(line) for line in (root/'datasets/original_47/inputs.jsonl').read_text().splitlines()]
+        self.assertEqual(inputs()[:47],original)
 
 
 if __name__ == '__main__':

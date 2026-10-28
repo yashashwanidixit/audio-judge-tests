@@ -1,0 +1,2 @@
+# Frozen upstream gate files retain their original bytes for snapshot verification.
+gate_source/** whitespace=-trailing-space,-space-before-tab
