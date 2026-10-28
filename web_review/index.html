@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f2"><meta name="description" content="Listen to Hindi audio clips and compare model decisions, evidence and disagreements.">
+  <title>Clip Review · Hindi audio</title>
+  <link rel="stylesheet" href="style.css"><script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="#" aria-label="Clip Review home"><span class="brand-icon" aria-hidden="true">▥</span> Clip Review <span class="brand-divider"></span><span class="workspace">Hindi audio workspace</span></a><span class="private"><span></span> Private review</span></header>
+  <main>
+    <section class="heading"><div><div class="eyebrow">LISTEN · COMPARE · DECIDE</div><h1>Hear the difference.</h1><p class="subtitle">One recording. Every model’s decision. Listen and compare the evidence.</p></div><button class="button" id="refresh" title="Reload results from the current data source"><span aria-hidden="true">↻</span> Refresh results</button></section>
+    <div id="load-error" class="notice error-notice" hidden></div>
+    <section class="overview" aria-label="Dataset overview"><div><strong id="total-clips">—</strong><span>audio clips</span></div><div><strong id="total-duration">—</strong><span>total listening time</span></div><div><strong id="disagreements">—</strong><span>clips with conflicting decisions</span></div><div><strong id="available-models">—</strong><span>sources with results</span></div><span class="snapshot" id="snapshot">Loading results…</span></section>
+    <div id="source-notice" class="notice" hidden></div>
+    <section class="model-strip" id="model-strip" aria-label="Results coverage by model"></section>
+    <section class="library" aria-label="Audio clip comparison">
+      <div class="library-heading"><div><h2>Clip library <span id="filtered-count" class="count">—</span></h2><p>Play a clip, then open its decisions for the details.</p></div><button id="export" class="text-button">↓ Export visible results</button></div>
+      <div class="filters"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search clip ID or corpus…" aria-label="Search clips"></label><label class="select-wrap"><span class="sr-only">Result source</span><select id="model-filter"><option value="any">All result sources</option></select></label><label class="select-wrap"><span class="sr-only">Decision status</span><select id="status-filter"><option value="any">Every decision</option><option value="accepted">Accepted</option><option value="rejected">Rejected</option><option value="review">Needs review</option><option value="unavailable">No result</option><option value="error">Execution error</option></select></label><button id="disagreement-filter" class="toggle" aria-pressed="false"><span aria-hidden="true">⇄</span> Disagreements</button></div>
+      <div class="table-meta"><span id="results-label">Loading the library…</span><label class="checkbox"><input id="show-all-models" type="checkbox"> Show models without results</label></div>
+      <div class="table-scroll"><table><thead id="table-head"></thead><tbody id="clip-rows"></tbody></table></div>
+      <div id="empty-state" class="empty-state" hidden><span aria-hidden="true">⌕</span><h3>No clips match these filters</h3><p>Try another decision or search term.</p><button id="reset-filters" class="button">Clear filters</button></div>
+      <div class="pagination"><span id="page-summary"></span><div><button class="button" id="previous-page">← Previous</button><span id="page-number"></span><button class="button" id="next-page">Next →</button></div></div>
+    </section>
+    <footer class="footnote"><span>“Accepted” reflects a source’s recorded decision, not human ground truth. Reviews, errors and missing results stay separate.</span><span>Keyboard: <kbd>Space</kbd> play / pause · <kbd>J</kbd> previous · <kbd>K</kbd> next</span></footer>
+  </main>
+  <section class="player-bar" aria-label="Audio player"><div class="now-playing"><span class="audio-mark" aria-hidden="true">▥</span><div><strong id="playing-id">Select a clip</strong><span id="playing-source">Choose any recording in the library</span></div></div><div class="player-controls"><button id="previous-clip" class="icon-button" aria-label="Previous audio clip">|‹</button><audio id="audio-player" controls preload="metadata" aria-label="Selected audio clip"></audio><button id="next-clip" class="icon-button" aria-label="Next audio clip">›|</button><label class="speed"><span class="sr-only">Playback speed</span><select id="playback-speed"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label></div><button id="open-current-details" class="button player-details">View decisions ↗</button><p id="player-error" role="status" hidden></p></section>
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div><aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="detail-title" hidden><div class="drawer-header"><span class="eyebrow">CLIP DETAILS</span><button id="close-details" class="icon-button" aria-label="Close clip details">✕</button></div><h2 id="detail-title"></h2><p id="detail-subtitle"></p><button id="detail-play" class="button primary">▶ Play this recording</button><div id="detail-results"></div><div class="identity"><span>Audio identity · SHA-256</span><code id="detail-hash"></code></div></aside>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

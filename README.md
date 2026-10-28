@@ -148,3 +148,19 @@ preserved and are not baseline outputs.
 Licenses differ between code, base models and fine-tuned weights. See
 [THIRD_PARTY.md](THIRD_PARTY.md); distributing this private test repository does
 not grant new rights to the model weights or source audio.
+
+## Listen and compare model results
+
+Private hosted page: [Open Clip Review](https://hindi-clip-review-200-20261028.epicpetal1025.chatgpt.site).
+
+A browser review tool is also included in [web_review/](web_review/README.md):
+
+```bash
+python3 web_review/serve.py --port 8765
+```
+
+Open http://127.0.0.1:8765 to play each clip and compare Quality gates, NISQA,
+Gemini, SQ-LLM and SALMONN-SQA. It includes search, status/source filters,
+disagreements, per-model reasons and CSV export. Missing, review and error
+statuses are preserved. The GitHub specialist runs and Gemini assignments
+currently cover the original 47 recordings; other clips have no such result.

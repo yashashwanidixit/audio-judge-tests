@@ -1,0 +1,9 @@
+{
+  "model": "gemini",
+  "recorded": 47,
+  "origin": "Imported folder labels confirmed by the user; no new Gemini inference",
+  "counts": {
+    "accepted": 41,
+    "rejected": 6
+  }
+}
