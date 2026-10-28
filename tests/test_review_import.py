@@ -47,6 +47,16 @@ class ReviewImportTests(unittest.TestCase):
         row=build(self.root)['clips'][0]['results']
         self.assertEqual(row['sq_llm']['status'],'accepted');self.assertEqual(row['salmonn_sqa']['status'],'review')
 
+    def test_preferred_run_does_not_silently_fall_back(self):
+        self.result('sq_llm',run='old')
+        (self.root/'web_review/sources.json').write_text(json.dumps(dict(folder_labels_model=None,
+            preferred_runs={'sq_llm':'results/sq_llm/runs/new/results.jsonl'})))
+        data=build(self.root)
+        self.assertEqual(data['clips'][0]['results']['sq_llm']['status'],'unavailable')
+        self.assertTrue(any('not substituted' in note for note in data['notices']))
+        self.result('sq_llm',run='new',decision='reject')
+        self.assertEqual(build(self.root)['clips'][0]['results']['sq_llm']['status'],'rejected')
+
     def test_gemini_attribution_requires_configuration(self):
         import shutil
         (self.root/'accepted').mkdir();shutil.copy2(self.root/'audio/clip_001.wav',self.root/'accepted/clip_001.wav')

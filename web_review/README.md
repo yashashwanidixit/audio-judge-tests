@@ -23,7 +23,7 @@ The default server binds only to your machine. Stop it with Ctrl+C.
 
 | Source | Clips with results | Accepted | Rejected | Review |
 | --- | ---: | ---: | ---: | ---: |
-| Quality gates | 200 | 18 | 8 | 174 |
+| Current quality gates | 200 | 177 | 8 | 15 |
 | NISQA | 200 | 47 | 64 | 89 |
 | Gemini | 47 | 41 | 6 | 0 |
 | SQ-LLM | 47 | 0 | 0 | 47 |
@@ -80,3 +80,13 @@ node --check web_review/app.js
 Browser QA covered real WAV loading/playback, single-player switching, search,
 the model evidence drawer, decision filtering, pagination, disagreement filtering,
 the actual GitHub/Gemini counts and a 390-pixel mobile layout without page overflow.
+
+## Fresh current-gate run
+
+The Current quality gates column is pinned to
+`results/quality_gates/runs/current_quality_gates_20261028/results.jsonl`.
+All 200 clips were rerun together under the unchanged gate-v0.4.1 executable
+signal checks: 177 accepted, 8 rejected, 15 review. No cached ASR/diarization
+evidence was injected into this run. Speech-language, speaker and music model
+checks were not run. Click accepted/rejected/review counts in the source cards
+to open that subset directly. Previous combined-evidence runs remain archived.

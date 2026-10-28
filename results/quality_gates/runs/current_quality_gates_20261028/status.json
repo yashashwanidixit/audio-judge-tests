@@ -1,0 +1,33 @@
+{
+  "rule": "gate-v0.4.1",
+  "clips": 200,
+  "counts": {
+    "pass": 177,
+    "reject": 8,
+    "warn": 15
+  },
+  "signal_only_counts": {
+    "pass": 177,
+    "reject": 8,
+    "warn": 15
+  },
+  "warnings": {
+    "low_level": 3,
+    "clipping": 3,
+    "hum": 1,
+    "inner_silence": 3,
+    "looped": 2,
+    "repeat": 3
+  },
+  "model_evidence_available": {
+    "language": 0,
+    "intelligibility": 0,
+    "music": 0,
+    "second_voice_time": 0,
+    "second_voice_words": 0
+  },
+  "elapsed_s": 49.07150340080261,
+  "source_snapshot_sha256": "45fb52e558d49cbc312c161730eee768d1d0620eb665922012c7a34b27437688",
+  "repeat_pool": 200,
+  "note": "Current signal checks rerun on every clip. Existing hash-matched model evidence reused where available; unavailable detectors are explicitly missing, never passed. No new ASR, diarization or music inference. Candidate warnings require review, not rejection."
+}

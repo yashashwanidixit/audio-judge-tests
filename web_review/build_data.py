@@ -10,7 +10,7 @@ import re
 import shutil
 
 ROOT=Path(__file__).resolve().parents[1]
-MODELS=[('quality_gates','Quality gates','gate-v0.4.1; missing speech-model evidence remains review.'),
+MODELS=[('quality_gates','Current quality gates','Fresh gate-v0.4.1 signal checks on all 200 clips. Speech-language, diarization and music models were not run; accepted means these executable checks passed.'),
         ('nisqa','NISQA','Provisional acoustic-score thresholds, not full usability certification.'),
         ('gemini','Gemini','Audio judgments imported from your Gemini result files.'),
         ('sq_llm','SQ-LLM','Specialist speech-quality model.'),
@@ -113,11 +113,19 @@ def build(root=ROOT):
                 if valid:loaded.append((len(valid),path.stat().st_mtime,str(path.relative_to(root)),valid))
             except (ValueError,TypeError,KeyError) as exc:
                 notices.append(f'Could not import {path.relative_to(root)}: {exc}')
-        if loaded:
+        preferred=config.get('preferred_runs',{}).get(model)
+        if preferred:
+            chosen=next((entry for entry in loaded if entry[2]==preferred),None)
+            if chosen:
+                _,_,source,values=chosen;records[model]=values;sources[model]=source
+            else:
+                notices.append(f'The configured {label} run is missing or invalid. Previous runs were not substituted.')
+        elif loaded:
             # Prefer broad completed runs over a later partial run; choose newest on equal coverage.
             count,_,source,values=max(loaded,key=lambda x:(x[0],x[1]))
             records[model]=values;sources[model]=source
         # Explicitly named folder layouts can supply missing clip decisions.
+        if preferred:continue
         for base in [directory,root/model]:
             for name,status in [('accepted','accepted'),('selected','accepted'),('rejected','rejected'),('review','review')]:
                 if not (base/name).is_dir():continue

@@ -4,6 +4,14 @@ Completed locally on 28 October 2026, in this order: expand the test set, run th
 current quality gates on the whole set together, then run NISQA on **every** clip.
 No gate filtering was applied before NISQA.
 
+## Current tool refresh
+
+The live tool now uses a fresh signal-gate-only run on all 200 clips:
+**177 accepted, 8 rejected, 15 review**, under unchanged gate-v0.4.1.
+Results are tracked in `results/quality_gates/runs/current_quality_gates_20261028/`.
+It uses no cached speech-model predictions. The older combined-evidence results
+below are retained as historical comparison evidence.
+
 ## Dataset
 
 **200 unique WAVs, 53.58 minutes.** Original `clip_001`–`clip_047` files, hashes,

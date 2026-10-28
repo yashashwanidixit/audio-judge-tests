@@ -1,4 +1,7 @@
 {
   "folder_labels_model": "gemini",
-  "note": "User confirmed on 2026-10-28 that the top-level accepted/rejected folders are Gemini results for the original 47 clips."
+  "note": "User confirmed on 2026-10-28 that the top-level accepted/rejected folders are Gemini results for the original 47 clips.",
+  "preferred_runs": {
+    "quality_gates": "results/quality_gates/runs/current_quality_gates_20261028/results.jsonl"
+  }
 }
